@@ -1,0 +1,19 @@
+# Real, per-student configuration (may contain a real target IP).
+# Copy config.jsonc -> config.json locally; do not commit config.json.
+config.json
+
+# Collected research data (session logs, screenshots, notes, evidence).
+machines/
+
+# Backup archives created by the helper.
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor/OS cruft
+.vscode/
+.DS_Store
