@@ -1,166 +1,149 @@
-# HTB Enterprise Research Study Helper
+<p align="center">
+  <img src="assets/banner.svg" alt="HTB Research Helper: the original command-line evidence helper for the HTB Enterprise AI-Generated Pentest Report Study" width="100%">
+</p>
 
-Version 2.1.0
+<p align="center">
+  <img src="assets/badges/version.svg" alt="Version 3.4.0" height="28">
+  <img src="assets/badges/python.svg" alt="Python 3.9+, standard library only" height="28">
+  <img src="assets/badges/platform.svg" alt="Parrot and Kali Linux" height="28">
+  <img src="assets/badges/type.svg" alt="Interface: the original CLI" height="28">
+  <a href="https://github.com/JxDog72/htb-helper-v2"><img src="assets/badges/successor.svg" alt="GUI successor: HTB Helper v2" height="28"></a>
+</p>
 
-A small Python utility designed to help students participating in the
-HTB Enterprise AI-Generated Pentest Report Study consistently collect,
-organize, preserve, and validate their research data.
+<p align="center">
+  <a href="#which"><b>Which one should I use?</b></a> ·
+  <a href="#setup"><b>Setup</b></a> ·
+  <a href="#run"><b>Run</b></a> ·
+  <a href="#output"><b>Output</b></a> ·
+  <a href="#guides"><b>Guides</b></a> ·
+  <a href="QUICKSTART.md"><b>QUICKSTART.md</b></a>
+</p>
 
-The tool is intended to support the study instructions provided by the
-research team.
+A standard-library Python CLI that collects and organizes evidence for the **HTB Enterprise AI-Generated Pentest Report Study**: terminal session logs, Nmap output, timestamped notes, evidence entries, screenshots, a pre-submission check, and a ZIP backup.
+
+<a id="which"></a>
+> [!TIP]
+> **Looking for the newer version?** [**HTB Helper 2.0**](https://github.com/JxDog72/htb-helper-v2), by research teammate [@JxDog72](https://github.com/JxDog72), builds on this tool. It adds a localhost GUI with Markdown notes, a tools panel, Windows lab support, and encrypted export. New students should start there. This repo stays as the original CLI.
+
+| | **HTB Research Helper** (this repo) | **[HTB Helper 2.0](https://github.com/JxDog72/htb-helper-v2)** |
+|---|---|---|
+| Interface | Numbered menu in the terminal | Browser GUI on `127.0.0.1`, plus the same menu with `./htb --cli` |
+| Lab VMs | Linux (Parrot, Kali) | Linux and Windows |
+| Notes | Timestamped `notes.md` from the menu | Markdown editor with live preview and one-click step stamps |
+| Report | Not included | Report template, evidence IDs, labelled example |
+| Export | ZIP backup | ZIP or encrypted 7z, and restore from an export on a new box |
+| Best for | A light, terminal-only workflow | **New students** in the study |
+
+Both write to `machines/<student_id>_<machine_name>/`, and v2 still uses this repo's `htb_helper.py` as its capture engine.
 
 ---
 
-## Purpose
+<a id="setup"></a>
+## `$ python3 htb_helper.py --check` · Setup
 
-The purpose of this helper is to make it easier to preserve the raw
-information produced during an authorized HTB Enterprise engagement.
+**Requirements**
 
-The tool helps collect:
-
-- Terminal session logs
-- Nmap output
-- Other command output
-- Timestamped research notes
-- Failed attempts
-- Evidence references
-- Screenshots
-- Machine metadata
-- Submission statistics
-- ZIP backups
-
-The helper does not replace the student's judgment, documentation, or
-final penetration-testing report.
-
-Students are responsible for performing their own authorized work and
-following the research team's instructions.
-
----
-
-# 1. Requirements
-
-You need:
-
-- Linux
-- Python 3.9 or newer
-- HTB Enterprise access
-- HTB VPN configured
-- `script`
-- Nmap
-
-Check your Python version:
+- Linux HTB VM (Parrot or Kali) with the HTB Enterprise VPN connected
+- Python 3.9+, `nmap`, and `script` (from `util-linux`). All three come preinstalled on Parrot and Kali.
+- No pip packages: standard library only
 
 ```bash
-python3 --version
+git clone https://github.com/tjoliveros25/htb-research-helper.git
+cd htb-research-helper
+cp config.jsonc config.json     # then edit config.json (below) and delete the // comments
+python3 htb_helper.py --check   # confirms Python, nmap, script, and your config
 ```
 
-You do not need to install any third-party Python packages — the
-helper only uses the Python standard library.
+Fill in `config.json`:
 
-You will also need `nmap` and `script` (from `util-linux`) installed
-and available on your `PATH`. Both are preinstalled on most
-penetration-testing distributions (Kali, Parrot).
+| Field | Required | What it is |
+|---|---|---|
+| `student_id` | Yes | Your HTB student ID; names the workspace folder |
+| `machine_name` | Yes | The exact HTB machine name |
+| `target_ip` | Yes | The target's IPv4 or IPv6 address |
+| `target_port` | No | One assigned port (1–65535) for "Scan assigned port", or `null` |
+| `workspace_root` | No | Where workspaces go (default `./machines`) |
+| `research_project` | No | Label saved in `metadata.json` |
+
+<p align="center"><img src="assets/check.svg" alt="Output of htb_helper.py --check and --stats on a demo lab" width="88%"></p>
 
 ---
 
-# 2. Project Files
+<a id="run"></a>
+## `$ python3 htb_helper.py` · Run
+
+```bash
+python3 htb_helper.py
+```
+
+<p align="center"><img src="assets/menu.svg" alt="The HTB Research Helper main menu on a demo lab" width="88%"></p>
+
+The menu covers the whole session, in the order you'll use it:
+
+| # | Option | What it does |
+|---|---|---|
+| 1 | Start logged helper session | Wraps your shell in `script` so every command and its output goes to the session log |
+| 2 | Run Nmap service/version reconnaissance | `nmap -sV` on the target, output saved to `logs/` |
+| 3 | Scan assigned port | Service/version scan of the one port in `target_port` |
+| 4 | Run Gobuster enumeration | Directory discovery with output saved to `logs/` |
+| 5 | Run other enumeration/recon command + auto-note | Any command; its output is saved and a note is stamped |
+| 6 | Add student research note | Timestamped entry in `notes/notes.md` |
+| 7 | Record evidence | Next numbered entry (E-001, E-002, …) in `notes/evidence.md` |
+| 8 | Capture milestone screenshot | Saves to `screenshots/` and marks the milestone (recon, foothold, vulnerability, privesc, user flag, root flag) |
+| 9 | Show recent research notes | The latest entries from `notes.md` |
+| 10 | Show collected files | Everything in the workspace |
+| 11 | Show research statistics | Counts and which milestones are still missing |
+| 12 | Validate research data | Pre-submission check of the folder |
+| 13 | Create ZIP backup | One archive of the workspace to copy off the box |
+| 14 | Exit | |
+
+Quick checks without the menu:
+
+| Command | What it does |
+|---|---|
+| `python3 htb_helper.py --check` | Environment check (Python, `script`, `nmap`, screenshot tool, workspace) |
+| `python3 htb_helper.py --validate` | Validate the workspace before submission |
+| `python3 htb_helper.py --stats` | Research statistics and missing milestones |
+| `python3 htb_helper.py --list` | List collected files |
+| `python3 htb_helper.py --version` | Show the version |
+| `python3 htb_helper.py --config other.json` | Use a different config file |
+
+---
+
+<a id="output"></a>
+## `$ tree machines/` · Output
+
+Everything for one machine lands in `machines/<student_id>_<machine_name>/`:
 
 ```text
-htb-research-helper/
-├── htb_helper.py      # the helper script
-├── config.jsonc        # annotated example configuration (reference only)
-├── README.md
-└── QUICKSTART.md       # step-by-step setup and usage walkthrough
+logs/                    session log, Nmap output, saved command output
+screenshots/             milestone screenshots
+notes/                   notes.md (timestamped notes) · evidence.md (numbered evidence)
+metadata.json            student, machine, target, timestamps
+research_manifest.json   what was collected and when
 ```
 
-`config.jsonc` uses `//` comments to document each field and is not
-valid JSON on its own — copy it to `config.json` and remove the
-comments (or write a fresh `config.json` using it as a reference)
-before running the helper. See `QUICKSTART.md` for the exact steps.
+`machines/` and ZIP backups are in `.gitignore`, so your research data never ends up in git.
 
 ---
 
-# 3. Quick Start
+<a id="guides"></a>
+## `$ ls *.md` · Guides
 
-```bash
-cp config.jsonc config.json
-# edit config.json: fill in student_id, machine_name, target_ip,
-# target_port (or null), and remove the // comments so it is valid JSON
-
-python3 htb_helper.py --check       # verify your environment
-python3 htb_helper.py               # launch the interactive menu
-```
-
-Full walkthrough with explanations for every step: see
-[`QUICKSTART.md`](./QUICKSTART.md).
+| Guide | For |
+|---|---|
+| [QUICKSTART.md](QUICKSTART.md) | First-time walkthrough, step by step |
+| [nmap_enumeration_htb_walkthrough.md](nmap_enumeration_htb_walkthrough.md) | Nmap workflow for each lab section |
+| [pwnbox_to_windows.md](pwnbox_to_windows.md) | Copying your ZIP from Pwnbox to a Windows PC |
 
 ---
 
-# 4. Configuration Fields
+## Scope
 
-| Field              | Required | Description                                                                 |
-|--------------------|----------|-------------------------------------------------------------------------------|
-| `student_id`       | Yes      | Your HTB student ID. Used to name the workspace folder.                      |
-| `machine_name`     | Yes      | The exact HTB machine name. Used to name the workspace folder.               |
-| `target_ip`        | Yes      | The target's reachable IP address. Must be a valid IPv4/IPv6 address.        |
-| `target_port`      | No       | A single assigned port (1-65535) for the "Scan assigned port" option, or `null`. |
-| `workspace_root`   | No       | Where per-machine workspaces are created. Defaults to `./machines`.          |
-| `research_project` | No       | Free-text label stored in `metadata.json`. Informational only.               |
+A data-collection aid only. It doesn't exploit anything or decide what to attack. Use it only on HTB Enterprise targets you're authorized to test, follow the research team's instructions, and keep failed attempts: they're study data.
 
----
+## Related
 
-# 5. What the Helper Does
+- [HTB Helper 2.0](https://github.com/JxDog72/htb-helper-v2) by [@JxDog72](https://github.com/JxDog72): the GUI successor, which still uses this repo's `htb_helper.py` as its capture engine
 
-Running `python3 htb_helper.py` creates a workspace under
-`workspace_root` (default `./machines/<student_id>_<machine_name>/`)
-containing:
-
-```text
-logs/          # session logs, Nmap output, saved command output
-screenshots/   # screenshot filenames you generate and save into
-notes/
-├── notes.md      # timestamped, categorized research notes
-└── evidence.md   # numbered evidence entries (E-001, E-002, ...)
-metadata.json  # student ID, machine name, target, timestamps
-```
-
-From the interactive menu you can:
-
-1. Start session logging (`script`-based terminal capture)
-2. Run an Nmap service/version scan
-3. Scan the assigned port (if configured)
-4. Run any other command and save its output
-5. Add a categorized research note
-6. Record an evidence entry
-7. Record a screenshot filename
-8. List all collected files
-9. Show research statistics
-10. Validate the research folder before submission
-11. Create a ZIP backup
-
----
-
-# 6. Command-Line Flags
-
-Most checks can also be run non-interactively:
-
-```bash
-python3 htb_helper.py --check       # environment check, then exit
-python3 htb_helper.py --validate    # validate the workspace, then exit
-python3 htb_helper.py --stats       # show statistics, then exit
-python3 htb_helper.py --list        # list collected files, then exit
-python3 htb_helper.py --version     # print the version
-python3 htb_helper.py --help        # show all options
-```
-
----
-
-# 7. Important
-
-This helper is a data-collection and organization aid only. It does
-**not** automate exploitation, privilege escalation, or any other
-offensive action, and it does not decide what to attack or how.
-
-Use it only against systems you are explicitly authorized to test as
-part of the HTB Enterprise engagement, and follow the research team's
-instructions at all times.
+<p align="center"><sub>Made by <a href="https://github.com/tjoliveros25">Tristan James Oliveros</a> · Intelligent Systems Lab, Fayetteville State University</sub></p>
