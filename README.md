@@ -36,6 +36,22 @@ A standard-library Python CLI that collects and organizes evidence for the **HTB
 
 Both write to `machines/<student_id>_<machine_name>/`, and v2 still uses this repo's `htb_helper.py` as its capture engine.
 
+<details open>
+<summary><b>What HTB Helper 2.0 looks like</b> (screenshots from a fictional demo lab)</summary>
+<br>
+<table>
+  <tr>
+    <td width="50%"><img src="assets/v2/start.png" alt="HTB Helper 2.0 start screen with saved labs"><br><b>Start screen.</b> Pick a saved lab, create one, or continue from an exported ZIP.</td>
+    <td width="50%"><img src="assets/v2/notes.png" alt="HTB Helper 2.0 Notes tab with step buttons and preview"><br><b>Notes.</b> Click a step to stamp <code>[HH:MM] [STEP]</code>, with a live Markdown preview.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/v2/status.png" alt="HTB Helper 2.0 Status tab with validation and export"><br><b>Status.</b> Validate, capture milestone screenshots, and export ZIP or 7z.</td>
+    <td><img src="assets/v2/help.png" alt="HTB Helper 2.0 Help tab with search and quick links"><br><b>Help.</b> Search, "I need to…" quick links, contents and shortcuts.</td>
+  </tr>
+</table>
+<p align="center"><img src="assets/v2/themes.png" alt="HTB Helper 2.0 themes" width="100%"><br><sub>Seven built-in themes; ISL blue is the default. More in the <a href="https://github.com/JxDog72/htb-helper-v2">HTB Helper 2.0 README</a>.</sub></p>
+</details>
+
 ---
 
 <a id="setup"></a>
