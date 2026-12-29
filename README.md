@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="#which"><b>Which one should I use?</b></a> ·
+  <a href="#get-v2"><b>Get HTB Helper 2.0</b></a> ·
   <a href="#setup"><b>Setup</b></a> ·
   <a href="#run"><b>Run</b></a> ·
   <a href="#output"><b>Output</b></a> ·
@@ -23,7 +24,7 @@ A standard-library Python CLI that collects and organizes evidence for the **HTB
 
 <a id="which"></a>
 > [!TIP]
-> **Looking for the newer version?** [**HTB Helper 2.0**](https://github.com/JxDog72/htb-helper-v2), by research teammate [@JxDog72](https://github.com/JxDog72), builds on this tool. It adds a localhost GUI with Markdown notes, a tools panel, Windows lab support, and encrypted export. New students should start there. This repo stays as the original CLI.
+> **Looking for the newer version?** [**HTB Helper 2.0**](https://github.com/JxDog72/htb-helper-v2), by research teammate [@JxDog72](https://github.com/JxDog72), builds on this tool, with my contributions (the ISL blue theme and usability update). It adds a localhost GUI with Markdown notes, a tools panel, Windows lab support, and encrypted export. New students should start there: see [Get HTB Helper 2.0](#get-v2). This repo stays as the original CLI.
 
 | | **HTB Research Helper** (this repo) | **[HTB Helper 2.0](https://github.com/JxDog72/htb-helper-v2)** |
 |---|---|---|
@@ -51,6 +52,37 @@ Both write to `machines/<student_id>_<machine_name>/`, and v2 still uses this re
 </table>
 <p align="center"><img src="assets/v2/themes.png" alt="HTB Helper 2.0 themes" width="100%"><br><sub>Seven built-in themes; ISL blue is the default. More in the <a href="https://github.com/JxDog72/htb-helper-v2">HTB Helper 2.0 README</a>.</sub></p>
 </details>
+
+<a id="get-v2"></a>
+### Get HTB Helper 2.0
+
+<p>
+  <a href="https://github.com/JxDog72/htb-helper-v2"><img src="assets/badges/successor.svg" alt="Open HTB Helper 2.0 on GitHub" height="28"></a>
+  &nbsp;<a href="https://github.com/JxDog72/htb-helper-v2"><b>Open the repo</b></a> ·
+  <a href="https://github.com/JxDog72/htb-helper-v2/archive/refs/heads/main.zip"><b>Download ZIP</b></a> ·
+  <a href="https://github.com/JxDog72/htb-helper-v2/blob/main/QUICKSTART.md"><b>Quick start</b></a>
+</p>
+
+**Parrot or Kali lab VM**
+
+```bash
+git clone https://github.com/JxDog72/htb-helper-v2.git
+cd htb-helper-v2
+chmod +x install.sh htb
+./install.sh
+./htb
+```
+
+**Windows lab VM**
+
+```powershell
+git clone https://github.com/JxDog72/htb-helper-v2.git
+cd htb-helper-v2
+.\install.ps1
+.\htb.cmd
+```
+
+The browser opens `http://127.0.0.1:8765/`. Create your lab there and keep the terminal open: it is your logged shell. Students stay on the `main` branch.
 
 ---
 
@@ -160,6 +192,6 @@ A data-collection aid only. It doesn't exploit anything or decide what to attack
 
 ## Related
 
-- [HTB Helper 2.0](https://github.com/JxDog72/htb-helper-v2) by [@JxDog72](https://github.com/JxDog72): the GUI successor, which still uses this repo's `htb_helper.py` as its capture engine
+- [HTB Helper 2.0](https://github.com/JxDog72/htb-helper-v2) by [@JxDog72](https://github.com/JxDog72), with my contributions: the GUI successor, which still uses this repo's `htb_helper.py` as its capture engine
 
 <p align="center"><sub>Made by <a href="https://github.com/tjoliveros25">Tristan James Oliveros</a> · Intelligent Systems Lab, Fayetteville State University</sub></p>
